@@ -1,0 +1,82 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
+<!-- * * * * * * * to get started with your project! * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+ <div class="page">
+
+  <h1 class="title">🎬 CineReserve</h1>
+
+  <!-- 🎬 MOVIE CARD -->
+  <div class="movie-card">
+
+    <!-- SCREEN -->
+    <div class="screen">
+      SCREEN THIS WAY
+    </div>
+
+    <!-- LEGEND -->
+    <div class="legend">
+
+      <div class="legend-item">
+        <div class="box available"></div>
+        <span>Available</span>
+      </div>
+
+      <div class="legend-item">
+        <div class="box selected-box"></div>
+        <span>Selected</span>
+      </div>
+
+      <div class="legend-item">
+        <div class="box sold-box"></div>
+        <span>Sold</span>
+      </div>
+
+    </div>
+
+    <!-- SEATS GRID -->
+    <div class="seats">
+
+      <div
+        *ngFor="let seat of seats"
+        class="seat"
+        [class.selected]="seat.selected"
+        [class.sold]="seat.sold"
+        (click)="toggleSeat(seat)"
+      >
+        {{ seat.row }}{{ seat.number }}
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 🧾 SUMMARY -->
+  <div class="summary">
+
+    <h2>🍿 Booking Summary</h2>
+
+    <div
+      class="selected-seat"
+      *ngFor="let seat of selectedSeats"
+    >
+      🎟 {{ seat.row }}{{ seat.number }}
+    </div>
+
+    <h3>Total Amount</h3>
+
+    <div class="price">
+      ₹{{ total }}
+    </div>
+
+    <button (click)="bookSeats()">
+      Confirm Booking
+    </button>
+
+  </div>
+
+</div>
